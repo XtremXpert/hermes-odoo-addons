@@ -12,8 +12,8 @@ class TestWazoAccess(TransactionCase):
     def setUpClass(cls):
         """Prépare un gestionnaire et un lecteur Wazo pour les tests d'accès."""
         super().setUpClass()
-        cls.group_user = cls.env.ref("wazo_tenant.group_wazo_user")
-        cls.group_manager = cls.env.ref("wazo_tenant.group_wazo_manager")
+        cls.group_user = cls.env.ref("wazo_base.group_wazo_user")
+        cls.group_manager = cls.env.ref("wazo_base.group_wazo_manager")
         cls.manager = cls.env["res.users"].create(
             {"name": "Gest Wazo", "login": "gest.wazo", "email": "gest.wazo@example.com"}
         )

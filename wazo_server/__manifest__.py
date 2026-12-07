@@ -11,7 +11,7 @@
     # « web » (« waz » < « web ») — d'où la directive d'ordre dans les
     # actifs, sans laquelle nos fichiers passeraient devant
     # module_loader.js et le client web mourrait sans un bruit.
-    "depends": ["wazo_tenant", "wazo_voipms", "web"],
+    "depends": ["wazo_tenant", "wazo_extensions", "wazo_voipms", "web"],
     "data": [
         "security/ir.access.csv",
         "views/wazo_server_tenant_views.xml",

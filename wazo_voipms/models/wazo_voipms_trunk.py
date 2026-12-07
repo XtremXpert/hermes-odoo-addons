@@ -27,7 +27,7 @@ from odoo import fields
 from odoo import models
 from odoo.addons.voipms_sms.services.voipms_client import VoIPMSAPIError
 from odoo.addons.voipms_sms.services.voipms_client import VoIPMSClient
-from odoo.addons.wazo_tenant.services.wazo_client import WazoAPIError
+from odoo.addons.wazo_base.services.wazo_client import WazoAPIError
 from odoo.exceptions import UserError
 from odoo.exceptions import ValidationError
 
@@ -47,7 +47,7 @@ class WazoVoipmsTrunk(models.Model):
     )
     voipms_password = fields.Char(
         string="Mot de passe SIP VoIP.ms",
-        groups="wazo_tenant.group_wazo_manager",
+        groups="wazo_base.group_wazo_manager",
         help="Mot de passe SIP du sous-compte. Laisser vide pour qu'il soit "
         "généré au provisionnement.",
     )
@@ -136,7 +136,7 @@ class WazoVoipmsTrunk(models.Model):
         """
         # Import via le module du mixin — les tests y substituent
         # ``WazoClient`` par leur faux serveur routé.
-        from odoo.addons.wazo_tenant.models import wazo_extension_mixin
+        from odoo.addons.wazo_base.models import wazo_extension_mixin
 
         return wazo_extension_mixin.WazoClient(self.env, tenant_id=self._wazo_tenant_uuid())
 

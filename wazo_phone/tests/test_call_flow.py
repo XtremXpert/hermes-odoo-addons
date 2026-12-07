@@ -29,7 +29,7 @@ class TestCallFlow(TransactionCase):
             {
                 "name": "Agent Test",
                 "login": "wazo_agent_test",
-                "group_ids": [(4, cls.env.ref("wazo_tenant.group_wazo_user").id)],
+                "group_ids": [(4, cls.env.ref("wazo_base.group_wazo_user").id)],
             }
         )
         cls.wizo = cls.env["wazo.user"].create(
@@ -203,7 +203,7 @@ class TestCallFlow(TransactionCase):
 
     def test_dashboard_team_aggregates_agents(self):
         """Vérifie que le périmètre équipe agrège les agents."""
-        manager_group = self.env.ref("wazo_tenant.group_wazo_manager")
+        manager_group = self.env.ref("wazo_base.group_wazo_manager")
         self.user.write({"group_ids": [(4, manager_group.id)]})
         self._cdr(5020, destination_num="1011", answered=False)
         self._cdr(5021, call_direction="outbound", caller_num="2000", destination_num="5145550100")
@@ -232,7 +232,7 @@ class TestCallFlow(TransactionCase):
             {
                 "name": "Sans Poste",
                 "login": "wazo_sans_poste",
-                "group_ids": [(4, self.env.ref("wazo_tenant.group_wazo_user").id)],
+                "group_ids": [(4, self.env.ref("wazo_base.group_wazo_user").id)],
             }
         )
         dashboard = self.env["wazo.cdr"].with_user(sans_poste).get_wazo_dashboard(30)

@@ -274,7 +274,7 @@ class WazoCdrDashboard(models.Model):
                 self._dashboard_scope(since, extension) if extension else self._dashboard_empty()
             ),
         }
-        if user.has_group("wazo_tenant.group_wazo_manager"):
+        if user.has_group("wazo_base.group_wazo_manager"):
             payload["team"] = self._dashboard_scope(since, "")
             payload["team"]["agents"] = self._dashboard_agents(since)
         else:

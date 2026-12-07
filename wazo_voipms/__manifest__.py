@@ -5,7 +5,7 @@
     "summary": """Trunk SIP VoIP.ms pour Wazo : appels sortants et routage des DIDs""",
     "version": "20.0.1.0.0",
     "development_status": "Beta",
-    "depends": ["wazo_tenant", "voipms_sms"],
+    "depends": ["wazo_tenant", "wazo_extensions", "voipms_sms"],
     "data": [
         "security/ir.access.csv",
         "views/wazo_voipms_trunk_views.xml",

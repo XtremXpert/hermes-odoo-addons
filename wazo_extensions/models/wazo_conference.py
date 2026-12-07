@@ -10,7 +10,7 @@ from odoo import fields
 from odoo import models
 from odoo.exceptions import UserError
 
-from ..services.wazo_client import WazoAPIError
+from odoo.addons.wazo_base.services.wazo_client import WazoAPIError
 
 
 class WazoConference(models.Model):

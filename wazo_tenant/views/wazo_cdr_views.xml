@@ -36,7 +36,7 @@
                         type="object"
                         string="Synchroniser les 24 dernières heures"
                         class="oe_highlight"
-                        groups="wazo_tenant.group_wazo_manager"
+                        groups="wazo_base.group_wazo_manager"
                     />
                 </header>
                 <sheet>

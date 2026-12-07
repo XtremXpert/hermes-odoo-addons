@@ -8,7 +8,7 @@ le moquage se fait sur la classe importée, comme pour les usagers.
 
 from unittest.mock import patch
 
-from odoo.addons.wazo_tenant.services.wazo_client import WazoClient
+from odoo.addons.wazo_base.services.wazo_client import WazoClient
 from odoo.tests import TransactionCase
 from odoo.tests import tagged
 
@@ -117,7 +117,7 @@ class TestWazoObjects(TransactionCase):
 
     def test_voicemail_sync_refuses_associated_on_delete(self):
         """Vérifie qu'une messagerie associée refuse la suppression (HTTP 400)."""
-        from ..services.wazo_client import WazoAPIError
+        from odoo.addons.wazo_base.services.wazo_client import WazoAPIError
 
         voicemail = self.env["wazo.voicemail"].create({"name": "Boîte accueil", "number": "5000"})
         _client, patcher = self._with_mock()

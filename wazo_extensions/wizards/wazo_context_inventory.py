@@ -19,9 +19,9 @@ from odoo import api
 from odoo import fields
 from odoo import models
 
-from ..models.wazo_extension_mixin import OTHER_TYPE_LABELS
-from ..services.wazo_client import WazoClient
-from ..services.wazo_client import in_ranges
+from odoo.addons.wazo_base.models.wazo_extension_mixin import OTHER_TYPE_LABELS
+from odoo.addons.wazo_base.services.wazo_client import WazoClient
+from odoo.addons.wazo_base.services.wazo_client import in_ranges
 
 #: Libellés lisibles des rattachements. Les clés sont celles des relations de
 #: l'extension — celles que connaît le mixin partagé : en ajouter une là-bas la

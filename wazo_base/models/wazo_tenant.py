@@ -14,7 +14,7 @@ from odoo import fields
 from odoo import models
 from odoo.exceptions import UserError
 
-from ..services.wazo_client import WazoAPIError
+from odoo.addons.wazo_base.services.wazo_client import WazoAPIError
 
 
 class WazoTenant(models.Model):
@@ -88,7 +88,7 @@ class WazoTenant(models.Model):
 
     def _client(self):
         """Client des réglages — la portée de la liste est celle du jeton."""
-        from ..services.wazo_client import WazoClient
+        from odoo.addons.wazo_base.services.wazo_client import WazoClient
 
         return WazoClient(self.env)
 
