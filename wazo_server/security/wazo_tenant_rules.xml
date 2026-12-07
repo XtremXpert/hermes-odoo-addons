@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- Odoo 20 : un enregistrement ir.access accorde le droit ET le restreint par domain.
+         Les droits du groupe utilisateur ecrits sans domaine dans les modules qui
+         possedent les modeles sont desactives ici, puis recrees avec le domaine du
+         tenant. Le groupe gestionnaire garde ses droits sans domaine : il voit tout. -->
+    <record id="wazo_tenant.access_wazo_user_user" model="ir.access">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="access_wazo_user_tenant" model="ir.access">
+        <field name="name">wazo.user : compte rattache a son tenant</field>
+        <field name="model_id" ref="wazo_tenant.model_wazo_user"/>
+        <field name="group_id" ref="wazo_base.group_wazo_user"/>
+        <field name="operation">r</field>
+        <field name="domain">[('tenant_id', '=', user.wazo_tenant_id.id)]</field>
+    </record>
+    <record id="wazo_tenant.access_wazo_cdr_user" model="ir.access">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="access_wazo_cdr_tenant" model="ir.access">
+        <field name="name">wazo.cdr : compte rattache a son tenant</field>
+        <field name="model_id" ref="wazo_tenant.model_wazo_cdr"/>
+        <field name="group_id" ref="wazo_base.group_wazo_user"/>
+        <field name="operation">r</field>
+        <field name="domain">[('tenant_id', '=', user.wazo_tenant_id.id)]</field>
+    </record>
+    <record id="wazo_extensions.access_wazo_ring_group_user" model="ir.access">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="access_wazo_ring_group_tenant" model="ir.access">
+        <field name="name">wazo.ring.group : compte rattache a son tenant</field>
+        <field name="model_id" ref="wazo_extensions.model_wazo_ring_group"/>
+        <field name="group_id" ref="wazo_base.group_wazo_user"/>
+        <field name="operation">r</field>
+        <field name="domain">[('tenant_id', '=', user.wazo_tenant_id.id)]</field>
+    </record>
+    <record id="wazo_extensions.access_wazo_ring_member_user" model="ir.access">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="access_wazo_ring_group_member_tenant" model="ir.access">
+        <field name="name">wazo.ring.group.member : compte rattache a son tenant</field>
+        <field name="model_id" ref="wazo_extensions.model_wazo_ring_group_member"/>
+        <field name="group_id" ref="wazo_base.group_wazo_user"/>
+        <field name="operation">r</field>
+        <field name="domain">[('group_id.tenant_id', '=', user.wazo_tenant_id.id)]</field>
+    </record>
+    <record id="wazo_extensions.access_wazo_inventory_user" model="ir.access">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="access_wazo_extension_inventory_tenant" model="ir.access">
+        <field name="name">wazo.extension.inventory : compte rattache a son tenant</field>
+        <field name="model_id" ref="wazo_extensions.model_wazo_extension_inventory"/>
+        <field name="group_id" ref="wazo_base.group_wazo_user"/>
+        <field name="operation">crd</field>
+        <field name="domain">[('tenant_id', '=', user.wazo_tenant_id.id)]</field>
+    </record>
+    <record id="wazo_extensions.access_wazo_queue_user" model="ir.access">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="access_wazo_queue_tenant" model="ir.access">
+        <field name="name">wazo.queue : compte rattache a son tenant</field>
+        <field name="model_id" ref="wazo_extensions.model_wazo_queue"/>
+        <field name="group_id" ref="wazo_base.group_wazo_user"/>
+        <field name="operation">r</field>
+        <field name="domain">[('tenant_id', '=', user.wazo_tenant_id.id)]</field>
+    </record>
+    <record id="wazo_extensions.access_wazo_conference_user" model="ir.access">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="access_wazo_conference_tenant" model="ir.access">
+        <field name="name">wazo.conference : compte rattache a son tenant</field>
+        <field name="model_id" ref="wazo_extensions.model_wazo_conference"/>
+        <field name="group_id" ref="wazo_base.group_wazo_user"/>
+        <field name="operation">r</field>
+        <field name="domain">[('tenant_id', '=', user.wazo_tenant_id.id)]</field>
+    </record>
+    <record id="wazo_extensions.access_wazo_ivr_user" model="ir.access">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="access_wazo_ivr_tenant" model="ir.access">
+        <field name="name">wazo.ivr : compte rattache a son tenant</field>
+        <field name="model_id" ref="wazo_extensions.model_wazo_ivr"/>
+        <field name="group_id" ref="wazo_base.group_wazo_user"/>
+        <field name="operation">r</field>
+        <field name="domain">[('tenant_id', '=', user.wazo_tenant_id.id)]</field>
+    </record>
+    <record id="wazo_extensions.access_wazo_voicemail_user" model="ir.access">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="access_wazo_voicemail_tenant" model="ir.access">
+        <field name="name">wazo.voicemail : compte rattache a son tenant</field>
+        <field name="model_id" ref="wazo_extensions.model_wazo_voicemail"/>
+        <field name="group_id" ref="wazo_base.group_wazo_user"/>
+        <field name="operation">r</field>
+        <field name="domain">[('tenant_id', '=', user.wazo_tenant_id.id)]</field>
+    </record>
+    <record id="wazo_extensions.access_wazo_parking_user" model="ir.access">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="access_wazo_parking_tenant" model="ir.access">
+        <field name="name">wazo.parking : compte rattache a son tenant</field>
+        <field name="model_id" ref="wazo_extensions.model_wazo_parking"/>
+        <field name="group_id" ref="wazo_base.group_wazo_user"/>
+        <field name="operation">r</field>
+        <field name="domain">[('tenant_id', '=', user.wazo_tenant_id.id)]</field>
+    </record>
+    <record id="wazo_voipms.access_wazo_voipms_trunk_user" model="ir.access">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="access_wazo_voipms_trunk_tenant" model="ir.access">
+        <field name="name">wazo.voipms.trunk : compte rattache a son tenant</field>
+        <field name="model_id" ref="wazo_voipms.model_wazo_voipms_trunk"/>
+        <field name="group_id" ref="wazo_base.group_wazo_user"/>
+        <field name="operation">r</field>
+        <field name="domain">[('tenant_id', '=', user.wazo_tenant_id.id)]</field>
+    </record>
+    <record id="access_wazo_server_tenant_tenant" model="ir.access">
+        <field name="name">wazo.server.tenant : compte rattache lit son tenant</field>
+        <field name="model_id" ref="wazo_server.model_wazo_server_tenant"/>
+        <field name="group_id" ref="wazo_base.group_wazo_user"/>
+        <field name="operation">r</field>
+        <field name="domain">[('id', '=', user.wazo_tenant_id.id)]</field>
+    </record>
+</odoo>

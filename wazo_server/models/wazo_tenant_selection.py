@@ -27,6 +27,7 @@ class WazoServerTenantSelection(models.AbstractModel):
         ondelete="restrict",
         index=True,
         copy=False,
+        default=lambda self: self.env.user.wazo_tenant_id,
         groups="wazo_base.group_wazo_manager",
         help="Tenant à administrer pour cette fiche. Laissé vide, c'est le "
         "tenant des réglages qui est utilisé.",
