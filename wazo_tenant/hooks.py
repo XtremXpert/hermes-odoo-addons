@@ -26,7 +26,6 @@ MOVED_PREFIXES = (
     "field_res_partner__wazo_%",
     "menu_wazo_%",
     "action_wazo_%",
-    "group_wazo_%",
     "ir_cron_wazo_cdr%",
 )
 

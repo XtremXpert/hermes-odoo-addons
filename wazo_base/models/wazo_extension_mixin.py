@@ -29,9 +29,9 @@ from odoo import models
 from odoo.exceptions import UserError
 from odoo.exceptions import ValidationError
 
-from ..services.wazo_client import WazoAPIError
-from ..services.wazo_client import WazoClient
-from ..services.wazo_client import in_ranges
+from odoo.addons.wazo_base.services.wazo_client import WazoAPIError
+from odoo.addons.wazo_base.services.wazo_client import WazoClient
+from odoo.addons.wazo_base.services.wazo_client import in_ranges
 
 _logger = logging.getLogger(__name__)
 

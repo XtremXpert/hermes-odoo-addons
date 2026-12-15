@@ -9,7 +9,7 @@
                 <page
                     string="Téléphonie Wazo"
                     name="wazo"
-                    groups="wazo_tenant.group_wazo_user"
+                    groups="wazo_base.group_wazo_user"
                 >
                     <group>
                         <group string="Utilisateur Wazo">
@@ -20,7 +20,7 @@
                                 type="object"
                                 string="Créer utilisateur Wazo"
                                 class="btn-secondary"
-                                groups="wazo_tenant.group_wazo_manager"
+                                groups="wazo_base.group_wazo_manager"
                                 invisible="wazo_user_id"
                             />
                             <button
@@ -28,7 +28,7 @@
                                 type="object"
                                 string="Ouvrir"
                                 class="btn-link"
-                                groups="wazo_tenant.group_wazo_user"
+                                groups="wazo_base.group_wazo_user"
                                 invisible="not wazo_user_id"
                             />
                         </group>
@@ -39,7 +39,7 @@
                                 type="object"
                                 string="Voir les appels"
                                 class="btn-link"
-                                groups="wazo_tenant.group_wazo_user"
+                                groups="wazo_base.group_wazo_user"
                                 invisible="wazo_cdr_count == 0"
                             />
                         </group>

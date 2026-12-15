@@ -3,7 +3,7 @@
     "name": "Téléphonie Wazo — serveur",
     "category": "Productivity",
     "summary": """Création et encadrement des tenants Wazo""",
-    "version": "20.0.2.1.0",
+    "version": "20.0.3.0.0",
     "development_status": "Beta",
     # « wazo_voipms » : le tableau de bord de l'exploitant lit l'état du
     # pont (trunk, DIDs). « web » : le tableau de bord importe
@@ -11,9 +11,10 @@
     # « web » (« waz » < « web ») — d'où la directive d'ordre dans les
     # actifs, sans laquelle nos fichiers passeraient devant
     # module_loader.js et le client web mourrait sans un bruit.
-    "depends": ["wazo_tenant", "wazo_voipms", "web"],
+    "depends": ["wazo_tenant", "wazo_extensions", "wazo_voipms", "web"],
     "data": [
         "security/ir.access.csv",
+        "security/wazo_tenant_rules.xml",
         "views/wazo_server_tenant_views.xml",
         "views/wazo_tenant_selection_views.xml",
         "views/wazo_server_menus.xml",

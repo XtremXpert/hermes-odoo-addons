@@ -19,9 +19,9 @@ from odoo import api
 from odoo import fields
 from odoo import models
 
-from ..models.wazo_extension_mixin import OTHER_TYPE_LABELS
-from ..services.wazo_client import WazoClient
-from ..services.wazo_client import in_ranges
+from odoo.addons.wazo_base.models.wazo_extension_mixin import OTHER_TYPE_LABELS
+from odoo.addons.wazo_base.services.wazo_client import WazoClient
+from odoo.addons.wazo_base.services.wazo_client import in_ranges
 
 #: Libellés lisibles des rattachements. Les clés sont celles des relations de
 #: l'extension — celles que connaît le mixin partagé : en ajouter une là-bas la
@@ -88,6 +88,27 @@ class WazoExtensionInventory(models.TransientModel):
     # ------------------------------------------------------------------
 
     @api.model
+    def _wazo_client_inventaire(self):
+        """Client du PBX pour l'inventaire.
+
+        Le module serveur vise le tenant de l'utilisateur ; une installation
+        d'un seul tenant garde le tenant des reglages.
+        """
+        return WazoClient(self.env)
+
+    @api.model
+    def _vals_tenant_inventaire(self):
+        """Rattachement des lignes au tenant, quand la dimension existe."""
+        tenant = (
+            self.env.user.wazo_tenant_id
+            if "wazo_tenant_id" in self.env.user._fields
+            else False
+        )
+        if "tenant_id" not in self._fields or not tenant:
+            return {}
+        return {"tenant_id": tenant.id}
+
+    @api.model
     def _odoo_references(self):
         """``{id de poste Wazo: « modèle, nom »}``, sans appeler le PBX.
 
@@ -99,7 +120,16 @@ class WazoExtensionInventory(models.TransientModel):
         for modele in ("wazo.user", "wazo.ring.group"):
             if modele not in self.env:
                 continue
-            fiches = self.env[modele].sudo().search([("remote_extension_id", "!=", False)])
+            domaine = [("remote_extension_id", "!=", False)]
+            if "tenant_id" in self.env[modele]._fields:
+                tenant = (
+                    self.env.user.wazo_tenant_id
+                    if "wazo_tenant_id" in self.env.user._fields
+                    else False
+                )
+                if tenant:
+                    domaine.append(("tenant_id", "=", tenant.id))
+            fiches = self.env[modele].sudo().search(domaine)
             for fiche in fiches:
                 references[fiche.remote_extension_id] = "%s, %s" % (modele, fiche.display_name)
         return references
@@ -135,7 +165,7 @@ class WazoExtensionInventory(models.TransientModel):
         """Reconstruit l'inventaire depuis le PBX, puis rouvre la liste."""
         # L'inventaire est reconstruit en entier : l'ancien est vidé tout entier.
         self.search([]).unlink()  # pylint: disable=no-search-all
-        client = WazoClient(self.env)
+        client = self._wazo_client_inventaire()
         context = self.env["wazo.user"]._wazo_line_context()
         reponse = client.conf("GET", "/extensions", params={"context": context})
         items = (reponse.get("items") if isinstance(reponse, dict) else reponse) or []
@@ -165,6 +195,7 @@ class WazoExtensionInventory(models.TransientModel):
                     # sont **textuelles**, on compare sur la valeur numérique.
                     "in_declared_range": in_ranges(extension, toutes_plages),
                     "odoo_reference": miroirs.get(item.get("id")) or "",
+                    **self._vals_tenant_inventaire(),
                 }
             )
         self.create(lignes)

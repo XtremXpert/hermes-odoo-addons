@@ -34,7 +34,7 @@ from odoo import fields
 from odoo import models
 from odoo.exceptions import UserError
 
-from ..services.wazo_client import WazoAPIError
+from odoo.addons.wazo_base.services.wazo_client import WazoAPIError
 
 _logger = logging.getLogger(__name__)
 
@@ -91,7 +91,7 @@ class WazoUser(models.Model):
     remote_line_id = fields.Integer(string="ID ligne Wazo")
     remote_extension_id = fields.Integer(string="ID poste Wazo")
     sip_username = fields.Char(string="Identifiant SIP")
-    sip_password = fields.Char(string="Mot de passe SIP", groups="wazo_tenant.group_wazo_manager")
+    sip_password = fields.Char(string="Mot de passe SIP", groups="wazo_base.group_wazo_manager")
     remote_sip_id = fields.Char(
         string="UUID compte SIP (authd)",
         help="Identifiant (UUID) du compte d'authentification SIP côté "

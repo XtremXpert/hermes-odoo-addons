@@ -10,14 +10,14 @@ n'y est pas utilisable.
 from unittest.mock import MagicMock
 from unittest.mock import patch
 
-from odoo.addons.wazo_tenant.services.wazo_client import WazoAPIError
+from odoo.addons.wazo_base.services.wazo_client import WazoAPIError
 from odoo.exceptions import UserError
 from odoo.exceptions import ValidationError
 from odoo.tests import TransactionCase
 from odoo.tests import tagged
 
 #: Point de construction du client Wazo (mixin partagé).
-WAZO_CTOR = "odoo.addons.wazo_tenant.models.wazo_extension_mixin.WazoClient"
+WAZO_CTOR = "odoo.addons.wazo_base.models.wazo_extension_mixin.WazoClient"
 #: Points de construction du client VoIP.ms dans le pont.
 VOIPMS_CTOR_TRUNK = "odoo.addons.wazo_voipms.models.wazo_voipms_trunk.VoIPMSClient"
 VOIPMS_CTOR_DID = "odoo.addons.wazo_voipms.models.voipms_did.VoIPMSClient"

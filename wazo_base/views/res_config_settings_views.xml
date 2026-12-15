@@ -9,7 +9,7 @@
                 <app
                     string="Téléphonie Wazo"
                     name="wazo"
-                    groups="wazo_tenant.group_wazo_manager"
+                    groups="wazo_base.group_wazo_manager"
                 >
                     <block title="Connexion Wazo Platform">
                         <setting string="URL du serveur Wazo">
