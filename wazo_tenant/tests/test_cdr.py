@@ -156,7 +156,7 @@ class TestWazoCdrSync(TransactionCase):
     @mute_logger("odoo.addons.wazo_tenant.models.wazo_cdr")
     def test_cron_sync_swallows_api_errors(self):
         """Vérifie que la tâche planifiée avale les erreurs de l'API."""
-        from ..services.wazo_client import WazoAPIError
+        from odoo.addons.wazo_base.services.wazo_client import WazoAPIError
 
         with patch(
             "odoo.addons.wazo_tenant.models.wazo_cdr.WazoClient.call_logd",

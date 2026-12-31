@@ -6,3 +6,4 @@ from . import test_tenant_adoption
 from . import test_tenant_provisioning
 from . import test_tenant_selection
 from . import test_token_rotation
+from . import test_tenant_isolation

@@ -93,7 +93,7 @@
                         </page>
                         <page
                             string="Références Wazo"
-                            groups="wazo_tenant.group_wazo_manager"
+                            groups="wazo_base.group_wazo_manager"
                         >
                             <group>
                                 <field name="remote_group_id" readonly="1" />

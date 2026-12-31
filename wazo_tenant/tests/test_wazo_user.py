@@ -10,8 +10,8 @@ d'authentification via ``authd`` (``POST /api/auth/0.1/users``).
 
 from unittest.mock import patch
 
-from odoo.addons.wazo_tenant.services.wazo_client import WazoAPIError
-from odoo.addons.wazo_tenant.services.wazo_client import WazoClient
+from odoo.addons.wazo_base.services.wazo_client import WazoAPIError
+from odoo.addons.wazo_base.services.wazo_client import WazoClient
 from odoo.exceptions import UserError
 from odoo.tests import TransactionCase
 from odoo.tests import tagged

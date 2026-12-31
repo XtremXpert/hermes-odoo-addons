@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_wazo_tenant_user,wazo.tenant user,wazo.tenant,wazo_base.group_wazo_user,r,
+access_wazo_tenant_manager,wazo.tenant manager,wazo.tenant,wazo_base.group_wazo_manager,crud,

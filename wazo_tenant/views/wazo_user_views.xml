@@ -69,7 +69,7 @@
                             <field name="sip_username" />
                             <field
                                 name="sip_password"
-                                groups="wazo_tenant.group_wazo_manager"
+                                groups="wazo_base.group_wazo_manager"
                                 password="True"
                             />
                             <field name="remote_user_id" readonly="1" />

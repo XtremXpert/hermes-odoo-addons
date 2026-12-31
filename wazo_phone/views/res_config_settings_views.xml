@@ -3,7 +3,7 @@
     <record id="wazo_res_config_settings_view_phone" model="ir.ui.view">
         <field name="name">res.config.settings.wazo.phone</field>
         <field name="model">res.config.settings</field>
-        <field name="inherit_id" ref="wazo_tenant.wazo_res_config_settings_view" />
+        <field name="inherit_id" ref="wazo_base.wazo_res_config_settings_view" />
         <field name="arch" type="xml">
             <xpath expr="//app[@name='wazo']" position="inside">
                 <block

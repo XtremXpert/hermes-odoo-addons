@@ -21,8 +21,8 @@ import io
 import json
 from unittest.mock import patch
 
-from odoo.addons.wazo_tenant.services.wazo_client import WazoClient
-from odoo.addons.wazo_tenant.services.wazo_client import in_ranges
+from odoo.addons.wazo_base.services.wazo_client import WazoClient
+from odoo.addons.wazo_base.services.wazo_client import in_ranges
 from odoo.addons.wazo_tenant.tests.test_client import WazoClientTestBase
 from odoo.tests import tagged
 

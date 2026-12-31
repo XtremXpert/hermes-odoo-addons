@@ -23,8 +23,8 @@ idempotent existant).
 
 from unittest.mock import patch
 
-from odoo.addons.wazo_tenant.services.wazo_client import WazoAPIError
-from odoo.addons.wazo_tenant.services.wazo_client import WazoClient
+from odoo.addons.wazo_base.services.wazo_client import WazoAPIError
+from odoo.addons.wazo_base.services.wazo_client import WazoClient
 from odoo.exceptions import UserError
 from odoo.exceptions import ValidationError
 from odoo.tests import TransactionCase
@@ -355,7 +355,7 @@ class TestExtensionRangeRules(WazoValidationTestBase):
         self.assertNotIn(("GET", "/users"), appels)
         self.assertEqual(self.env["wazo.user"].browse(wazo_user.id).remote_extension_id, 99)
 
-    @mute_logger("odoo.addons.wazo_tenant.models.wazo_extension_mixin")
+    @mute_logger("odoo.addons.wazo_base.models.wazo_extension_mixin")
     def test_unreadable_ranges_do_not_block_the_sync(self):
         """PBX muet sur les plages : on n'invente ni refus ni autorisation."""
         wazo_user = self._create_user("1000")

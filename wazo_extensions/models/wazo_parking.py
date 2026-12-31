@@ -14,7 +14,7 @@ from odoo import models
 from odoo.exceptions import UserError
 from odoo.exceptions import ValidationError
 
-from ..services.wazo_client import WazoAPIError
+from odoo.addons.wazo_base.services.wazo_client import WazoAPIError
 
 
 class WazoParking(models.Model):
@@ -71,7 +71,7 @@ class WazoParking(models.Model):
         l'association croisée répond 400). Le parc est une ressource
         d'infrastructure du PBX, comme le veut Wazo.
         """
-        from ..services.wazo_client import WazoClient
+        from odoo.addons.wazo_base.services.wazo_client import WazoClient
 
         return WazoClient(self.env)
 

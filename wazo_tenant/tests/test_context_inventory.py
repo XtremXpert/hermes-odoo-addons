@@ -13,7 +13,7 @@ Il est reconstruit depuis le PBX — qui fait autorité — et ses lignes sont j
 
 from unittest.mock import patch
 
-from odoo.addons.wazo_tenant.services.wazo_client import WazoClient
+from odoo.addons.wazo_base.services.wazo_client import WazoClient
 from odoo.addons.wazo_tenant.tests.test_extension_validation import CONTEXTE
 from odoo.addons.wazo_tenant.tests.test_extension_validation import WazoValidationTestBase
 from odoo.tests import tagged

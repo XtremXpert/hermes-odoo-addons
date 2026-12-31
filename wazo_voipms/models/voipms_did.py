@@ -19,7 +19,7 @@ from odoo import fields
 from odoo import models
 from odoo.addons.voipms_sms.services.voipms_client import VoIPMSAPIError
 from odoo.addons.voipms_sms.services.voipms_client import VoIPMSClient
-from odoo.addons.wazo_tenant.services.wazo_client import WazoAPIError
+from odoo.addons.wazo_base.services.wazo_client import WazoAPIError
 from odoo.exceptions import UserError
 from odoo.exceptions import ValidationError
 

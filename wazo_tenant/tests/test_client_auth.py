@@ -12,7 +12,7 @@ import base64
 import io
 from unittest.mock import patch
 
-from odoo.addons.wazo_tenant.services.wazo_client import WazoClient
+from odoo.addons.wazo_base.services.wazo_client import WazoClient
 from odoo.tests import TransactionCase
 from odoo.tests import tagged
 

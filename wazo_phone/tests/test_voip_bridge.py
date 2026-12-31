@@ -7,7 +7,7 @@ tests couvrent le comportement du pont en état « indisponible »
 dépendre de ``voip.provider``.
 """
 
-from odoo.addons.wazo_tenant.services.wazo_client import WazoAPIError
+from odoo.addons.wazo_base.services.wazo_client import WazoAPIError
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 from odoo.tools import mute_logger

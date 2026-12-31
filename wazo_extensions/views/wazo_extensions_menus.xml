@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <menuitem
+        id="menu_wazo_ring_groups"
+        name="Groupes d'appel"
+        parent="wazo_tenant.menu_wazo_root"
+        action="action_wazo_ring_group"
+    />
+    <menuitem
+        id="menu_wazo_inventory"
+        name="Postes du contexte"
+        parent="wazo_tenant.menu_wazo_root"
+        action="action_wazo_extension_inventory"
+    />
+    <menuitem
+        id="menu_wazo_queues"
+        name="Files d'attente"
+        parent="wazo_tenant.menu_wazo_root"
+        action="action_wazo_queue"
+    />
+    <menuitem
+        id="menu_wazo_conferences"
+        name="Conférences"
+        parent="wazo_tenant.menu_wazo_root"
+        action="action_wazo_conference"
+    />
+    <menuitem
+        id="menu_wazo_ivrs"
+        name="Menus vocaux"
+        parent="wazo_tenant.menu_wazo_root"
+        action="action_wazo_ivr"
+    />
+    <menuitem
+        id="menu_wazo_voicemails"
+        name="Messageries vocales"
+        parent="wazo_tenant.menu_wazo_root"
+        action="action_wazo_voicemail"
+    />
+    <menuitem
+        id="menu_wazo_parkings"
+        name="Stationnement"
+        parent="wazo_tenant.menu_wazo_root"
+        action="action_wazo_parking"
+    />
+</odoo>
